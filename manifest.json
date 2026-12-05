@@ -1,0 +1,632 @@
+{
+ "base": "gamefiles/",
+ "count": 125,
+ "totalSize": 648736192,
+ "files": [
+  {
+   "url": "abemorph.ddv",
+   "name": "abemorph.ddv",
+   "size": 5797952
+  },
+  {
+   "url": "badend.ddv",
+   "name": "badend.ddv",
+   "size": 9589280
+  },
+  {
+   "url": "barrels.ddv",
+   "name": "barrels.ddv",
+   "size": 8183008
+  },
+  {
+   "url": "begin.ddv",
+   "name": "begin.ddv",
+   "size": 77410368
+  },
+  {
+   "url": "c1.lvl",
+   "name": "c1.lvl",
+   "size": 8298496
+  },
+  {
+   "url": "d1.lvl",
+   "name": "d1.lvl",
+   "size": 25114624
+  },
+  {
+   "url": "d1p1p2.ddv",
+   "name": "d1p1p2.ddv",
+   "size": 2111744
+  },
+  {
+   "url": "d1p2p1.ddv",
+   "name": "d1p2p1.ddv",
+   "size": 2111744
+  },
+  {
+   "url": "d1p3p4.ddv",
+   "name": "d1p3p4.ddv",
+   "size": 2111744
+  },
+  {
+   "url": "d1p4p3.ddv",
+   "name": "d1p4p3.ddv",
+   "size": 2111744
+  },
+  {
+   "url": "d1p6p7.ddv",
+   "name": "d1p6p7.ddv",
+   "size": 3739936
+  },
+  {
+   "url": "d1p7p6.ddv",
+   "name": "d1p7p6.ddv",
+   "size": 3739936
+  },
+  {
+   "url": "d1p9d2.ddv",
+   "name": "d1p9d2.ddv",
+   "size": 3158272
+  },
+  {
+   "url": "d2.lvl",
+   "name": "d2.lvl",
+   "size": 28200960
+  },
+  {
+   "url": "d2p10d7.ddv",
+   "name": "d2p10d7.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p2.ddv",
+   "name": "d2p10p2.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p3.ddv",
+   "name": "d2p10p3.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p4.ddv",
+   "name": "d2p10p4.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p5.ddv",
+   "name": "d2p10p5.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p6.ddv",
+   "name": "d2p10p6.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p7.ddv",
+   "name": "d2p10p7.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p8.ddv",
+   "name": "d2p10p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p10p9.ddv",
+   "name": "d2p10p9.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p1p10.ddv",
+   "name": "d2p1p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p2p10.ddv",
+   "name": "d2p2p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p2p10b.ddv",
+   "name": "d2p2p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p3p10.ddv",
+   "name": "d2p3p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p3p10b.ddv",
+   "name": "d2p3p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p4p10.ddv",
+   "name": "d2p4p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p4p10b.ddv",
+   "name": "d2p4p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p5p10.ddv",
+   "name": "d2p5p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p5p10b.ddv",
+   "name": "d2p5p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p6p10.ddv",
+   "name": "d2p6p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p6p10b.ddv",
+   "name": "d2p6p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p7p10.ddv",
+   "name": "d2p7p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p7p10b.ddv",
+   "name": "d2p7p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p8p10.ddv",
+   "name": "d2p8p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p8p10b.ddv",
+   "name": "d2p8p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p9p10.ddv",
+   "name": "d2p9p10.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d2p9p10b.ddv",
+   "name": "d2p9p10b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d7.lvl",
+   "name": "d7.lvl",
+   "size": 8914944
+  },
+  {
+   "url": "d7c11c12.ddv",
+   "name": "d7c11c12.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "d7c12c11.ddv",
+   "name": "d7c12c11.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "drag.ddv",
+   "name": "drag.ddv",
+   "size": 11574880
+  },
+  {
+   "url": "e1.lvl",
+   "name": "e1.lvl",
+   "size": 21852160
+  },
+  {
+   "url": "e1p4c8.ddv",
+   "name": "e1p4c8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "e2.lvl",
+   "name": "e2.lvl",
+   "size": 10924032
+  },
+  {
+   "url": "e2p2r2.ddv",
+   "name": "e2p2r2.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f1.lvl",
+   "name": "f1.lvl",
+   "size": 19484672
+  },
+  {
+   "url": "f1p1p2.ddv",
+   "name": "f1p1p2.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f1p2p1.ddv",
+   "name": "f1p2p1.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f1p2p5.ddv",
+   "name": "f1p2p5.ddv",
+   "size": 710144
+  },
+  {
+   "url": "f1p5p2.ddv",
+   "name": "f1p5p2.ddv",
+   "size": 710144
+  },
+  {
+   "url": "f1p5p6.ddv",
+   "name": "f1p5p6.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f1p6p5.ddv",
+   "name": "f1p6p5.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f1p8p9.ddv",
+   "name": "f1p8p9.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f1p9f2.ddv",
+   "name": "f1p9f2.ddv",
+   "size": 3251712
+  },
+  {
+   "url": "f1p9p8.ddv",
+   "name": "f1p9p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2.lvl",
+   "name": "f2.lvl",
+   "size": 23816192
+  },
+  {
+   "url": "f2p1p8.ddv",
+   "name": "f2p1p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p2p8.ddv",
+   "name": "f2p2p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p2p8b.ddv",
+   "name": "f2p2p8b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p3p8.ddv",
+   "name": "f2p3p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p3p8b.ddv",
+   "name": "f2p3p8b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p4p8.ddv",
+   "name": "f2p4p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p4p8b.ddv",
+   "name": "f2p4p8b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p5p8.ddv",
+   "name": "f2p5p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p5p8b.ddv",
+   "name": "f2p5p8b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p6p8.ddv",
+   "name": "f2p6p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p6p8b.ddv",
+   "name": "f2p6p8b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p7p8.ddv",
+   "name": "f2p7p8.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p7p8b.ddv",
+   "name": "f2p7p8b.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8f4.ddv",
+   "name": "f2p8f4.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8p2.ddv",
+   "name": "f2p8p2.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8p3.ddv",
+   "name": "f2p8p3.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8p4.ddv",
+   "name": "f2p8p4.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8p5.ddv",
+   "name": "f2p8p5.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8p6.ddv",
+   "name": "f2p8p6.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f2p8p7.ddv",
+   "name": "f2p8p7.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f4.lvl",
+   "name": "f4.lvl",
+   "size": 9496576
+  },
+  {
+   "url": "f4c11c13.ddv",
+   "name": "f4c11c13.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "f4c13c11.ddv",
+   "name": "f4c13c11.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "gamebgn.ddv",
+   "name": "gamebgn.ddv",
+   "size": 7015008
+  },
+  {
+   "url": "goodend.ddv",
+   "name": "goodend.ddv",
+   "size": 28485184
+  },
+  {
+   "url": "gtddlogo.ddv",
+   "name": "gtddlogo.ddv",
+   "size": 4933632
+  },
+  {
+   "url": "halts.ddv",
+   "name": "halts.ddv",
+   "size": 6545472
+  },
+  {
+   "url": "l1.lvl",
+   "name": "l1.lvl",
+   "size": 20475904
+  },
+  {
+   "url": "l1p1c14.ddv",
+   "name": "l1p1c14.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "l1p1p2.ddv",
+   "name": "l1p1p2.ddv",
+   "size": 1401600
+  },
+  {
+   "url": "l1p2p1.ddv",
+   "name": "l1p2p1.ddv",
+   "size": 1401600
+  },
+  {
+   "url": "l1p2p3.ddv",
+   "name": "l1p2p3.ddv",
+   "size": 2111744
+  },
+  {
+   "url": "l1p3p2.ddv",
+   "name": "l1p3p2.ddv",
+   "size": 2111744
+  },
+  {
+   "url": "l1p5c4.ddv",
+   "name": "l1p5c4.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "l1p5p6.ddv",
+   "name": "l1p5p6.ddv",
+   "size": 1401600
+  },
+  {
+   "url": "l1p6e2.ddv",
+   "name": "l1p6e2.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "l1p6p5.ddv",
+   "name": "l1p6p5.ddv",
+   "size": 1401600
+  },
+  {
+   "url": "li1p6e2.ddv",
+   "name": "li1p6e2.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "logoint.ddv",
+   "name": "logoint.ddv",
+   "size": 13560480
+  },
+  {
+   "url": "lp1c15c3.ddv",
+   "name": "lp1c15c3.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "lp1c16c3.ddv",
+   "name": "lp1c16c3.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "lp1c3c15.ddv",
+   "name": "lp1c3c15.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "lp1c3c16.ddv",
+   "name": "lp1c3c16.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "lp5c3c4.ddv",
+   "name": "lp5c3c4.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "lp5c4c3.ddv",
+   "name": "lp5c4c3.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "mollock.ddv",
+   "name": "mollock.ddv",
+   "size": 5270016
+  },
+  {
+   "url": "moon.ddv",
+   "name": "moon.ddv",
+   "size": 29419584
+  },
+  {
+   "url": "paramite.ddv",
+   "name": "paramite.ddv",
+   "size": 5704512
+  },
+  {
+   "url": "parscar.ddv",
+   "name": "parscar.ddv",
+   "size": 6391296
+  },
+  {
+   "url": "r1.lvl",
+   "name": "r1.lvl",
+   "size": 20101120
+  },
+  {
+   "url": "r1p11p6.ddv",
+   "name": "r1p11p6.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "r1p13p1.ddv",
+   "name": "r1p13p1.ddv",
+   "size": 7250944
+  },
+  {
+   "url": "r1p13p14.ddv",
+   "name": "r1p13p14.ddv",
+   "size": 7250944
+  },
+  {
+   "url": "r1p14p13.ddv",
+   "name": "r1p14p13.ddv",
+   "size": 7250944
+  },
+  {
+   "url": "r1p18p1.ddv",
+   "name": "r1p18p1.ddv",
+   "size": 7482208
+  },
+  {
+   "url": "r1p18p19.ddv",
+   "name": "r1p18p19.ddv",
+   "size": 1424960
+  },
+  {
+   "url": "r1p19p18.ddv",
+   "name": "r1p19p18.ddv",
+   "size": 1424960
+  },
+  {
+   "url": "r1p1p13.ddv",
+   "name": "r1p1p13.ddv",
+   "size": 7250944
+  },
+  {
+   "url": "r1p1p18.ddv",
+   "name": "r1p1p18.ddv",
+   "size": 7482208
+  },
+  {
+   "url": "r1p6p11.ddv",
+   "name": "r1p6p11.ddv",
+   "size": 1065216
+  },
+  {
+   "url": "r2.lvl",
+   "name": "r2.lvl",
+   "size": 46192640
+  },
+  {
+   "url": "r6.lvl",
+   "name": "r6.lvl",
+   "size": 8192000
+  },
+  {
+   "url": "s1.lvl",
+   "name": "s1.lvl",
+   "size": 10461184
+  },
+  {
+   "url": "scrab.ddv",
+   "name": "scrab.ddv",
+   "size": 5704512
+  },
+  {
+   "url": "scrscar.ddv",
+   "name": "scrscar.ddv",
+   "size": 5590048
+  },
+  {
+   "url": "xaosopen.ddv",
+   "name": "xaosopen.ddv",
+   "size": 1065216
+  }
+ ]
+}

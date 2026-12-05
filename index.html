@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 Cyril Bouvier (parad0x141) -->
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oddly</title>
+<style>
+  /* ============================================================
+     Theme — original CSS art (no game assets): dark industrial glass
+     with amber glows. Functional rules for #stage/canvas are critical
+     (see comments) — do not remove their sizing/visibility semantics.
+     ============================================================ */
+  :root {
+    color-scheme: dark;
+    --bg0: #0a0b10;
+    --bg1: #141824;
+    --glass: rgba(255, 255, 255, .055);
+    --glass-hi: rgba(255, 255, 255, .09);
+    --stroke: rgba(255, 255, 255, .10);
+    --text: #e9eaf2;
+    --muted: #9698ad;
+    --amber: #e8a33d;
+    --amber-soft: rgba(232, 163, 61, .35);
+    --teal: #4fc7a7;
+    --green: #3fae7a;
+    --red: #ff6b6b;
+  }
+
+  body {
+    margin: 0; padding: 28px 20px 40px;
+    min-height: 100vh;
+    background:
+      radial-gradient(1100px 520px at 50% -8%, rgba(232, 163, 61, .13), transparent 62%),
+      radial-gradient(900px 600px at 88% 112%, rgba(79, 199, 167, .10), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg0) 55%);
+    background-attachment: fixed;
+    color: var(--text);
+    font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif;
+    display: flex; flex-direction: column; align-items: center; gap: 18px;
+  }
+  /* film grain + vignette, pure CSS */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: .05; mix-blend-mode: overlay;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, .55));
+  }
+  body > * { position: relative; z-index: 1; }
+
+  h1 {
+    margin: 0; font-size: 24px; font-weight: 750; letter-spacing: .2px;
+    background: linear-gradient(180deg, #fff, #ffd9a0 55%, var(--amber));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-align: center;
+  }
+  .hint {
+    max-width: 660px; text-align: center; color: var(--muted); font-size: 13px;
+    margin: -6px 0 0;
+  }
+  .hint code {
+    background: rgba(255, 255, 255, .07); border: 1px solid var(--stroke);
+    border-radius: 5px; padding: 1px 5px; font-size: 12px;
+  }
+
+  /* ---- buttons (toolbar / row / overlay share the look) ---- */
+  .toolbar, .row, .ov-actions {
+    display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center;
+  }
+  .toolbar button, .row button, .ov-box button {
+    background: var(--glass); color: var(--text);
+    border: 1px solid var(--stroke); border-radius: 11px;
+    padding: 9px 17px; font: 600 13.5px/1 "Segoe UI", system-ui, sans-serif;
+    letter-spacing: .15px; cursor: pointer;
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    transition: transform .12s ease, background .15s ease, border-color .15s ease,
+                box-shadow .15s ease;
+  }
+  .toolbar button:hover:not(:disabled), .row button:hover:not(:disabled), .ov-box button:hover {
+    background: var(--glass-hi); transform: translateY(-1px);
+    border-color: rgba(232, 163, 61, .45);
+    box-shadow: 0 6px 22px rgba(232, 163, 61, .14);
+  }
+  .toolbar button:active:not(:disabled), .row button:active:not(:disabled) { transform: translateY(0); }
+  .toolbar button:disabled, .row button:disabled {
+    opacity: .45; cursor: default; transform: none; box-shadow: none;
+  }
+  .toolbar button.on, .ov-box button.on {
+    background: rgba(232, 163, 61, .18); border-color: var(--amber-soft);
+    box-shadow: 0 0 18px rgba(232, 163, 61, .18);
+  }
+  .row button.play, .ov-box button.primary {
+    background: linear-gradient(180deg, rgba(63, 174, 122, .30), rgba(63, 174, 122, .16));
+    border-color: rgba(63, 174, 122, .5);
+  }
+  .row button.play:hover:not(:disabled), .ov-box button.primary:hover {
+    background: linear-gradient(180deg, rgba(63, 174, 122, .42), rgba(63, 174, 122, .22));
+    border-color: rgba(96, 214, 156, .7);
+    box-shadow: 0 6px 26px rgba(63, 174, 122, .22);
+  }
+  .sep {
+    color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    opacity: .7;
+  }
+
+  /* ---- panel ---- */
+  .panel {
+    max-width: 720px; width: 100%;
+    background: linear-gradient(165deg, var(--glass), rgba(255, 255, 255, .025));
+    border: 1px solid var(--stroke); border-radius: 20px;
+    padding: 22px; display: flex; flex-direction: column; gap: 14px; align-items: center;
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .07);
+  }
+
+  /* ---- progress ---- */
+  #progressWrap { width: 100%; display: none; flex-direction: column; gap: 7px; }
+  #progressBar {
+    width: 100%; height: 12px; background: rgba(0, 0, 0, .45);
+    border: 1px solid var(--stroke); border-radius: 999px; overflow: hidden;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, .5);
+  }
+  #progressFill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--amber-soft), var(--amber) 60%, #ffd9a0);
+    background-size: 200% 100%;
+    border-radius: 999px; transition: width .15s linear;
+    box-shadow: 0 0 14px rgba(232, 163, 61, .5);
+    animation: shimmer 2.2s linear infinite;
+  }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  #progressText { font-size: 12px; color: var(--muted); text-align: center; }
+
+  #status {
+    font-size: 13.5px; font-weight: 600; color: var(--teal);
+    min-height: 1.2em; text-align: center;
+  }
+  #status.err { color: var(--red); }
+  #status.busy { color: var(--amber); }
+
+  /* ============================================================
+     The canvas MUST be visible before the game starts: SDL3 sizes its
+     render buffer from the CSS box, and a display:none canvas reports 0x0
+     which produces a black screen for the whole session.
+     ============================================================ */
+  #stage {
+    display: flex; align-items: center; justify-content: center;
+    max-width: 100%;
+    padding: 14px; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
+    border: 1px solid rgba(232, 163, 61, .22);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .55), 0 0 80px rgba(232, 163, 61, .10),
+                inset 0 1px 0 rgba(255, 255, 255, .08);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  }
+  #stage:fullscreen {
+    width: 100vw; height: 100vh; padding: 0; border-radius: 0; border: none;
+    box-shadow: none; background: #000;
+  }
+  canvas {
+    background: #000;
+    image-rendering: pixelated;
+    /* MUST be !important: SDL3's Emscripten backend writes inline style
+       width/height on the canvas (e.g. "1px" in Emscripten_DestroyWindow,
+       hit when SDL_CreateRenderer recreates the window to add the GL flag).
+       An inline style beats a normal stylesheet rule and shrinks the canvas
+       to a dot — but only on HiDPI (devicePixelRatio != 1), which is why it
+       can "suddenly" break. A stylesheet !important beats inline styles. */
+    width: 640px !important; height: 480px !important;
+    /* outline instead of border: a border would grow the canvas CSS box by
+       2px, and SDL3's CSS probe adopts that box as the window size. */
+    outline: 1px solid rgba(232, 163, 61, .38);
+    border-radius: 6px;
+    display: block;
+    transform-origin: center center;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .5);
+  }
+  #stage:fullscreen canvas { outline: none; border-radius: 0; box-shadow: none; }
+
+  /* #screenWrap hugs #canvas; the fullscreen transform scales the wrapper so
+     the filtered output canvas scales together with the game canvas. */
+  #screenWrap { position: relative; display: block; }
+  #screen {
+    position: absolute; left: 0; top: 0;
+    width: 100%; height: 100%; display: block;
+    border-radius: 6px;
+  }
+  #screen[hidden] { display: none; }
+  #stage:fullscreen #screen { border-radius: 0; }
+
+  .credits {
+    font-size: 12px; color: var(--muted); opacity: .8; text-align: center;
+  }
+  .credits a { color: var(--teal); text-decoration: none; }
+  .credits a:hover { text-decoration: underline; }
+
+  /* ============================================================
+     Overlay menu (Esc): a pure-JS layer over the game. Esc is forwarded to
+     the engine too, so the game's own pause menu runs behind this overlay.
+     ============================================================ */
+  #overlay {
+    position: fixed; inset: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(6, 7, 11, .78);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  #overlay[hidden] { display: none; }
+  .ov-box {
+    background: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .03));
+    border: 1px solid var(--stroke); border-radius: 18px;
+    border-top: 2px solid var(--amber-soft);
+    padding: 26px 30px; max-width: 480px; text-align: center;
+    display: flex; flex-direction: column; gap: 14px;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .65);
+  }
+  .ov-box h2 {
+    margin: 0; font-size: 18px; font-weight: 750; letter-spacing: .2px;
+    background: linear-gradient(180deg, #fff, #ffd9a0);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .ov-box p { margin: 0; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <h1>Oddly</h1>
+  <p class="hint">
+    No game files are provided by this site. Use your own copy of the original
+    PC release: <code>.LVL</code>/<code>.DDV</code> files, or a CD
+    <code>.ISO</code> image. If this server hosts them you can download them
+    from it (cached locally, nothing is uploaded to a third party), otherwise
+    select them from your disk. Everything is loaded into memory in your
+    browser.
+  </p>
+
+  <div class="toolbar">
+    <button id="btnConsole" type="button">🖥 Console</button>
+    <button id="btnFullscreen" type="button">⛶ Fullscreen</button>
+    <button id="btnFilter" type="button">🎨 Filter: Native</button>
+    <button id="btnClearCache" type="button">🧹 Clear cache</button>
+  </div>
+
+  <div class="panel">
+    <div class="row">
+      <button id="btnFetch" type="button">⬇ Download game files from server</button>
+      <span class="sep">or</span>
+      <button id="btnPick" type="button">📁 Select folder / files / .ISO</button>
+      <button id="btnPlay" type="button" class="play" hidden>▶ Play</button>
+      <input type="file" id="fileInput" accept=".lvl,.ddv,.iso" multiple hidden>
+    </div>
+
+    <div id="progressWrap">
+      <div id="progressBar"><div id="progressFill"></div></div>
+      <div id="progressText"></div>
+    </div>
+
+    <div id="status">Waiting for the game files…</div>
+  </div>
+
+  <div id="stage">
+    <div id="screenWrap">
+      <canvas id="canvas" width="640" height="480"></canvas>
+      <!-- filter output canvas (WebGL post-process), hidden in native mode.
+           It overlays #canvas but never replaces it: SDL must keep rendering
+           into #canvas with its CSS box intact (see canvas sizing comments). -->
+      <canvas id="screen" width="640" height="480" hidden></canvas>
+    </div>
+  </div>
+
+  <footer class="credits">
+    <div>Oddly © 2026 Cyril Bouvier (parad0x141)
+      · <a href="https://github.com/Parad0x141/oddly">Parad0x141/oddly</a></div>
+    <div>Game engine <a href="https://aliveteam.github.io/">R.E.L.I.V.E.</a>
+      © <a href="https://github.com/AliveTeam">Alive Team</a>
+      · <a href="https://github.com/AliveTeam/alive_reversing">project on GitHub</a></div>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div class="ov-box">
+      <h2>Menu</h2>
+      <p>Esc is sent to the game as well: its own pause menu is open behind
+         this overlay. Press Esc again to close both.</p>
+      <div class="ov-actions">
+        <button id="ovFs" type="button">⛶ Fullscreen</button>
+        <button id="ovFilter" type="button">🎨 Filter: Native</button>
+        <button id="ovConsole" type="button">🖥 Console</button>
+      </div>
+      <button id="ovClose" type="button" class="primary">▶ Close menu — control the game</button>
+      <p>While this overlay is open it captures the keyboard and the mouse.
+         “Close menu” hides it <em>without</em> touching the game's pause
+         menu, so you can navigate the game's own options directly.</p>
+    </div>
+  </div>
+
+  <script src="./iso.js"></script>
+  <script src="./app.js"></script>
+  <script src="./relive.js"></script>
+</body>
+</html>
