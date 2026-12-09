@@ -1,7 +1,7 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 # Copyright (c) 2026 Cyril Bouvier (parad0x141)
 # SPDX-License-Identifier: MIT
-"""run_local_server.py - static server for the web build with revalidation-friendly headers.
+"""run_local_server.py: static server for the web build with revalidation friendly headers.
 
 python -m http.server sends no Cache-Control, so browsers apply heuristic
 caching (10% of the file age): a stale index.html/relive.js/relive.wasm can be

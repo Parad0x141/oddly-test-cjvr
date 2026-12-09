@@ -1,0 +1,763 @@
+{
+ "base": "gamefiles-ae/",
+ "count": 151,
+ "totalSize": 660315429,
+ "files": [
+  {
+   "url": "aslikexp.ddv",
+   "name": "aslikexp.ddv",
+   "size": 7160352
+  },
+  {
+   "url": "aslikinf.ddv",
+   "name": "aslikinf.ddv",
+   "size": 10920806
+  },
+  {
+   "url": "ba.lvl",
+   "name": "ba.lvl",
+   "size": 14358528
+  },
+  {
+   "url": "ba1114.ddv",
+   "name": "ba1114.ddv",
+   "size": 1144805
+  },
+  {
+   "url": "backstry.ddv",
+   "name": "backstry.ddv",
+   "size": 19838918
+  },
+  {
+   "url": "bdending.ddv",
+   "name": "bdending.ddv",
+   "size": 18580361
+  },
+  {
+   "url": "bm.lvl",
+   "name": "bm.lvl",
+   "size": 5113856
+  },
+  {
+   "url": "br.lvl",
+   "name": "br.lvl",
+   "size": 26376192
+  },
+  {
+   "url": "brew.ddv",
+   "name": "brew.ddv",
+   "size": 27846115
+  },
+  {
+   "url": "brewcamt.ddv",
+   "name": "brewcamt.ddv",
+   "size": 2408720
+  },
+  {
+   "url": "brp01c01.ddv",
+   "name": "brp01c01.ddv",
+   "size": 952509
+  },
+  {
+   "url": "brp01c02.ddv",
+   "name": "brp01c02.ddv",
+   "size": 965633
+  },
+  {
+   "url": "brp01c03.ddv",
+   "name": "brp01c03.ddv",
+   "size": 1067261
+  },
+  {
+   "url": "brp01c04.ddv",
+   "name": "brp01c04.ddv",
+   "size": 1047613
+  },
+  {
+   "url": "brp01c05.ddv",
+   "name": "brp01c05.ddv",
+   "size": 1042009
+  },
+  {
+   "url": "brp01c06.ddv",
+   "name": "brp01c06.ddv",
+   "size": 2209475
+  },
+  {
+   "url": "brp01c1r.ddv",
+   "name": "brp01c1r.ddv",
+   "size": 953011
+  },
+  {
+   "url": "brp01c2r.ddv",
+   "name": "brp01c2r.ddv",
+   "size": 966449
+  },
+  {
+   "url": "brp01c3r.ddv",
+   "name": "brp01c3r.ddv",
+   "size": 1066917
+  },
+  {
+   "url": "brp01c4r.ddv",
+   "name": "brp01c4r.ddv",
+   "size": 1047721
+  },
+  {
+   "url": "brp01c5r.ddv",
+   "name": "brp01c5r.ddv",
+   "size": 1041761
+  },
+  {
+   "url": "brp01c6r.ddv",
+   "name": "brp01c6r.ddv",
+   "size": 2207777
+  },
+  {
+   "url": "bw.lvl",
+   "name": "bw.lvl",
+   "size": 12623872
+  },
+  {
+   "url": "bwp3p4.ddv",
+   "name": "bwp3p4.ddv",
+   "size": 1042374
+  },
+  {
+   "url": "bwp3p4r.ddv",
+   "name": "bwp3p4r.ddv",
+   "size": 1043464
+  },
+  {
+   "url": "confrnce.ddv",
+   "name": "confrnce.ddv",
+   "size": 7997126
+  },
+  {
+   "url": "cr.lvl",
+   "name": "cr.lvl",
+   "size": 11726848
+  },
+  {
+   "url": "ddlogo.ddv",
+   "name": "ddlogo.ddv",
+   "size": 1744878
+  },
+  {
+   "url": "dripexp.ddv",
+   "name": "dripexp.ddv",
+   "size": 5211012
+  },
+  {
+   "url": "dripinf.ddv",
+   "name": "dripinf.ddv",
+   "size": 10026805
+  },
+  {
+   "url": "escape.ddv",
+   "name": "escape.ddv",
+   "size": 3564591
+  },
+  {
+   "url": "fd.lvl",
+   "name": "fd.lvl",
+   "size": 17575936
+  },
+  {
+   "url": "feeco.ddv",
+   "name": "feeco.ddv",
+   "size": 31839918
+  },
+  {
+   "url": "gdending.ddv",
+   "name": "gdending.ddv",
+   "size": 41538871
+  },
+  {
+   "url": "gtilogo.ddv",
+   "name": "gtilogo.ddv",
+   "size": 1557316
+  },
+  {
+   "url": "infbooth.ddv",
+   "name": "infbooth.ddv",
+   "size": 9207796
+  },
+  {
+   "url": "ingrdnt.ddv",
+   "name": "ingrdnt.ddv",
+   "size": 13185359
+  },
+  {
+   "url": "intro.ddv",
+   "name": "intro.ddv",
+   "size": 10162890
+  },
+  {
+   "url": "logo.ddv",
+   "name": "logo.ddv",
+   "size": 2113539
+  },
+  {
+   "url": "m1018310.ddv",
+   "name": "m1018310.ddv",
+   "size": 927514
+  },
+  {
+   "url": "m1018517.ddv",
+   "name": "m1018517.ddv",
+   "size": 1063376
+  },
+  {
+   "url": "m5171018.ddv",
+   "name": "m5171018.ddv",
+   "size": 1053446
+  },
+  {
+   "url": "mi.lvl",
+   "name": "mi.lvl",
+   "size": 25931776
+  },
+  {
+   "url": "mi122711.ddv",
+   "name": "mi122711.ddv",
+   "size": 864278
+  },
+  {
+   "url": "mi218227.ddv",
+   "name": "mi218227.ddv",
+   "size": 885482
+  },
+  {
+   "url": "mi221222.ddv",
+   "name": "mi221222.ddv",
+   "size": 661310
+  },
+  {
+   "url": "mi221227.ddv",
+   "name": "mi221227.ddv",
+   "size": 676170
+  },
+  {
+   "url": "mi222221.ddv",
+   "name": "mi222221.ddv",
+   "size": 944616
+  },
+  {
+   "url": "mi227218.ddv",
+   "name": "mi227218.ddv",
+   "size": 863450
+  },
+  {
+   "url": "mi227221.ddv",
+   "name": "mi227221.ddv",
+   "size": 961854
+  },
+  {
+   "url": "mi313401.ddv",
+   "name": "mi313401.ddv",
+   "size": 685048
+  },
+  {
+   "url": "mi404430.ddv",
+   "name": "mi404430.ddv",
+   "size": 865930
+  },
+  {
+   "url": "mi410313.ddv",
+   "name": "mi410313.ddv",
+   "size": 944022
+  },
+  {
+   "url": "mi419431.ddv",
+   "name": "mi419431.ddv",
+   "size": 629050
+  },
+  {
+   "url": "mi420432.ddv",
+   "name": "mi420432.ddv",
+   "size": 914336
+  },
+  {
+   "url": "mi422423.ddv",
+   "name": "mi422423.ddv",
+   "size": 677084
+  },
+  {
+   "url": "mi422437.ddv",
+   "name": "mi422437.ddv",
+   "size": 878482
+  },
+  {
+   "url": "mi426427.ddv",
+   "name": "mi426427.ddv",
+   "size": 1030804
+  },
+  {
+   "url": "mi430044.ddv",
+   "name": "mi430044.ddv",
+   "size": 901932
+  },
+  {
+   "url": "mi431419.ddv",
+   "name": "mi431419.ddv",
+   "size": 632476
+  },
+  {
+   "url": "mi437422.ddv",
+   "name": "mi437422.ddv",
+   "size": 922844
+  },
+  {
+   "url": "mi711122.ddv",
+   "name": "mi711122.ddv",
+   "size": 622250
+  },
+  {
+   "url": "mip01c03.ddv",
+   "name": "mip01c03.ddv",
+   "size": 893158
+  },
+  {
+   "url": "mp1c1c2.ddv",
+   "name": "mp1c1c2.ddv",
+   "size": 1328120
+  },
+  {
+   "url": "mp1c2c1.ddv",
+   "name": "mp1c2c1.ddv",
+   "size": 1328900
+  },
+  {
+   "url": "ne.lvl",
+   "name": "ne.lvl",
+   "size": 10328064
+  },
+  {
+   "url": "ne140601.ddv",
+   "name": "ne140601.ddv",
+   "size": 659263
+  },
+  {
+   "url": "ne140604.ddv",
+   "name": "ne140604.ddv",
+   "size": 935229
+  },
+  {
+   "url": "ne310033.ddv",
+   "name": "ne310033.ddv",
+   "size": 844355
+  },
+  {
+   "url": "ne330309.ddv",
+   "name": "ne330309.ddv",
+   "size": 843079
+  },
+  {
+   "url": "ne410404.ddv",
+   "name": "ne410404.ddv",
+   "size": 1010063
+  },
+  {
+   "url": "ne440401.ddv",
+   "name": "ne440401.ddv",
+   "size": 731649
+  },
+  {
+   "url": "ne610104.ddv",
+   "name": "ne610104.ddv",
+   "size": 1083401
+  },
+  {
+   "url": "ne610602.ddv",
+   "name": "ne610602.ddv",
+   "size": 701755
+  },
+  {
+   "url": "ne620603.ddv",
+   "name": "ne620603.ddv",
+   "size": 670305
+  },
+  {
+   "url": "ne630604.ddv",
+   "name": "ne630604.ddv",
+   "size": 661289
+  },
+  {
+   "url": "ne640401.ddv",
+   "name": "ne640401.ddv",
+   "size": 687711
+  },
+  {
+   "url": "ne640601.ddv",
+   "name": "ne640601.ddv",
+   "size": 689497
+  },
+  {
+   "url": "neblk201.ddv",
+   "name": "neblk201.ddv",
+   "size": 452517
+  },
+  {
+   "url": "nep01c08.ddv",
+   "name": "nep01c08.ddv",
+   "size": 1223918
+  },
+  {
+   "url": "nep01c09.ddv",
+   "name": "nep01c09.ddv",
+   "size": 1097444
+  },
+  {
+   "url": "nep01c10.ddv",
+   "name": "nep01c10.ddv",
+   "size": 1151930
+  },
+  {
+   "url": "nep01c8r.ddv",
+   "name": "nep01c8r.ddv",
+   "size": 1224504
+  },
+  {
+   "url": "nep02c01.ddv",
+   "name": "nep02c01.ddv",
+   "size": 1056644
+  },
+  {
+   "url": "nep02c02.ddv",
+   "name": "nep02c02.ddv",
+   "size": 1158894
+  },
+  {
+   "url": "nep1c10r.ddv",
+   "name": "nep1c10r.ddv",
+   "size": 1152338
+  },
+  {
+   "url": "option.ddv",
+   "name": "option.ddv",
+   "size": 878716
+  },
+  {
+   "url": "p1391314.ddv",
+   "name": "p1391314.ddv",
+   "size": 583411
+  },
+  {
+   "url": "phlegexp.ddv",
+   "name": "phlegexp.ddv",
+   "size": 8359854
+  },
+  {
+   "url": "phleginf.ddv",
+   "name": "phleginf.ddv",
+   "size": 15823493
+  },
+  {
+   "url": "prophecy.ddv",
+   "name": "prophecy.ddv",
+   "size": 9870779
+  },
+  {
+   "url": "pv.lvl",
+   "name": "pv.lvl",
+   "size": 12582912
+  },
+  {
+   "url": "pv107071.ddv",
+   "name": "pv107071.ddv",
+   "size": 561809
+  },
+  {
+   "url": "pv114081.ddv",
+   "name": "pv114081.ddv",
+   "size": 812699
+  },
+  {
+   "url": "pv12181r.ddv",
+   "name": "pv12181r.ddv",
+   "size": 833607
+  },
+  {
+   "url": "pv131452.ddv",
+   "name": "pv131452.ddv",
+   "size": 637879
+  },
+  {
+   "url": "pv370801.ddv",
+   "name": "pv370801.ddv",
+   "size": 917523
+  },
+  {
+   "url": "pv410801.ddv",
+   "name": "pv410801.ddv",
+   "size": 538143
+  },
+  {
+   "url": "pv430402.ddv",
+   "name": "pv430402.ddv",
+   "size": 504629
+  },
+  {
+   "url": "pv470801.ddv",
+   "name": "pv470801.ddv",
+   "size": 772773
+  },
+  {
+   "url": "pv550801.ddv",
+   "name": "pv550801.ddv",
+   "size": 766739
+  },
+  {
+   "url": "pv712101.ddv",
+   "name": "pv712101.ddv",
+   "size": 586397
+  },
+  {
+   "url": "pv801901.ddv",
+   "name": "pv801901.ddv",
+   "size": 860931
+  },
+  {
+   "url": "pv810301.ddv",
+   "name": "pv810301.ddv",
+   "size": 820467
+  },
+  {
+   "url": "pv810401.ddv",
+   "name": "pv810401.ddv",
+   "size": 846463
+  },
+  {
+   "url": "pv810501.ddv",
+   "name": "pv810501.ddv",
+   "size": 803435
+  },
+  {
+   "url": "pv810901.ddv",
+   "name": "pv810901.ddv",
+   "size": 860931
+  },
+  {
+   "url": "pv811101.ddv",
+   "name": "pv811101.ddv",
+   "size": 811601
+  },
+  {
+   "url": "pv811201.ddv",
+   "name": "pv811201.ddv",
+   "size": 854375
+  },
+  {
+   "url": "pv821301.ddv",
+   "name": "pv821301.ddv",
+   "size": 618803
+  },
+  {
+   "url": "pv910801.ddv",
+   "name": "pv910801.ddv",
+   "size": 592457
+  },
+  {
+   "url": "pvp01c5r.ddv",
+   "name": "pvp01c5r.ddv",
+   "size": 917627
+  },
+  {
+   "url": "reward.ddv",
+   "name": "reward.ddv",
+   "size": 42074900
+  },
+  {
+   "url": "s1102n58.ddv",
+   "name": "s1102n58.ddv",
+   "size": 664628
+  },
+  {
+   "url": "sbp01c01.ddv",
+   "name": "sbp01c01.ddv",
+   "size": 1119169
+  },
+  {
+   "url": "sbp01c1r.ddv",
+   "name": "sbp01c1r.ddv",
+   "size": 1119373
+  },
+  {
+   "url": "sounds.dat",
+   "name": "sounds.dat",
+   "size": 5447314
+  },
+  {
+   "url": "ssinfo.ddv",
+   "name": "ssinfo.ddv",
+   "size": 8619043
+  },
+  {
+   "url": "st.lvl",
+   "name": "st.lvl",
+   "size": 9455616
+  },
+  {
+   "url": "sv.lvl",
+   "name": "sv.lvl",
+   "size": 13551616
+  },
+  {
+   "url": "sv101112.ddv",
+   "name": "sv101112.ddv",
+   "size": 720648
+  },
+  {
+   "url": "sv110703.ddv",
+   "name": "sv110703.ddv",
+   "size": 1007616
+  },
+  {
+   "url": "sv140106.ddv",
+   "name": "sv140106.ddv",
+   "size": 848170
+  },
+  {
+   "url": "sv160703.ddv",
+   "name": "sv160703.ddv",
+   "size": 844320
+  },
+  {
+   "url": "sv22073l.ddv",
+   "name": "sv22073l.ddv",
+   "size": 1058316
+  },
+  {
+   "url": "sv36073r.ddv",
+   "name": "sv36073r.ddv",
+   "size": 1045912
+  },
+  {
+   "url": "sv420405.ddv",
+   "name": "sv420405.ddv",
+   "size": 610364
+  },
+  {
+   "url": "sv430703.ddv",
+   "name": "sv430703.ddv",
+   "size": 1080770
+  },
+  {
+   "url": "sv520504.ddv",
+   "name": "sv520504.ddv",
+   "size": 618004
+  },
+  {
+   "url": "sv550507.ddv",
+   "name": "sv550507.ddv",
+   "size": 821160
+  },
+  {
+   "url": "sv590703.ddv",
+   "name": "sv590703.ddv",
+   "size": 1021752
+  },
+  {
+   "url": "sv616618.ddv",
+   "name": "sv616618.ddv",
+   "size": 594110
+  },
+  {
+   "url": "sv619622.ddv",
+   "name": "sv619622.ddv",
+   "size": 618160
+  },
+  {
+   "url": "sv624063.ddv",
+   "name": "sv624063.ddv",
+   "size": 576464
+  },
+  {
+   "url": "sv630609.ddv",
+   "name": "sv630609.ddv",
+   "size": 573118
+  },
+  {
+   "url": "sv690613.ddv",
+   "name": "sv690613.ddv",
+   "size": 575526
+  },
+  {
+   "url": "sv730101.ddv",
+   "name": "sv730101.ddv",
+   "size": 895754
+  },
+  {
+   "url": "sv730202.ddv",
+   "name": "sv730202.ddv",
+   "size": 859962
+  },
+  {
+   "url": "sv730306.ddv",
+   "name": "sv730306.ddv",
+   "size": 1036364
+  },
+  {
+   "url": "sv730401.ddv",
+   "name": "sv730401.ddv",
+   "size": 932414
+  },
+  {
+   "url": "sv730502.ddv",
+   "name": "sv730502.ddv",
+   "size": 953920
+  },
+  {
+   "url": "sv730801.ddv",
+   "name": "sv730801.ddv",
+   "size": 959758
+  },
+  {
+   "url": "sv740904.ddv",
+   "name": "sv740904.ddv",
+   "size": 930152
+  },
+  {
+   "url": "sv830703.ddv",
+   "name": "sv830703.ddv",
+   "size": 949288
+  },
+  {
+   "url": "sv940704.ddv",
+   "name": "sv940704.ddv",
+   "size": 845834
+  },
+  {
+   "url": "svp01c05.ddv",
+   "name": "svp01c05.ddv",
+   "size": 829576
+  },
+  {
+   "url": "train1.ddv",
+   "name": "train1.ddv",
+   "size": 8046253
+  },
+  {
+   "url": "train2.ddv",
+   "name": "train2.ddv",
+   "size": 13350414
+  },
+  {
+   "url": "train3.ddv",
+   "name": "train3.ddv",
+   "size": 9067650
+  },
+  {
+   "url": "v1a4s01.ddv",
+   "name": "v1a4s01.ddv",
+   "size": 9571155
+  },
+  {
+   "url": "vision.ddv",
+   "name": "vision.ddv",
+   "size": 46471472
+  }
+ ],
+ "build": "31"
+}

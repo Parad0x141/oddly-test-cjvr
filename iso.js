@@ -1,7 +1,7 @@
 // Copyright (c) 2026 Cyril Bouvier (parad0x141)
 // SPDX-License-Identifier: MIT
 // Minimal ISO9660 + Joliet reader (pure functions, no DOM): extracted
-// here so it can be unit tested, see web/tests.html.
+// here so it can be unit tested, see out/tests.html.
     function isoSlice(file, offset, length) {
       return new Promise(function (res, rej) {
         var fr = new FileReader();
@@ -74,7 +74,7 @@
             var name = isoName(raw, joliet).replace(/;.*$/, '').replace(/\.$/, '');
             if (isDir) {
               await walk(entry, depth + 1);
-            } else if (/\.(lvl|ddv)$/i.test(name)) {
+            } else if (/\.(lvl|ddv)$/i.test(name) || /^sounds\.dat$/i.test(name)) {
               files[name.toLowerCase()] = {
                 lba: entry[2] | (entry[3] << 8) | (entry[4] << 16) | (entry[5] << 24),
                 size: entry[10] | (entry[11] << 8) | (entry[12] << 16) | (entry[13] << 24)
