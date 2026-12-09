@@ -39,6 +39,33 @@
     function hideProgress() { progressWrap.style.display = 'none'; }
 
     // ============================================================
+    //  side drawer: the page panel holding the game file actions and
+    //  the page tools. Only the display filters live around the game
+    //  frame, everything else waits in the drawer.
+    // ============================================================
+    var drawerEl = document.getElementById('drawer');
+    var drawerScrim = document.getElementById('drawerScrim');
+
+    function drawerOpen() { return drawerEl.classList.contains('open'); }
+
+    function openDrawer() {
+      drawerEl.classList.add('open');
+      drawerScrim.hidden = false;
+    }
+
+    function closeDrawer() {
+      drawerEl.classList.remove('open');
+      drawerScrim.hidden = true;
+    }
+
+    document.getElementById('btnMenu').addEventListener('click', function () {
+      if (drawerOpen()) closeDrawer(); else openDrawer();
+    });
+    document.getElementById('btnDrawerClose').addEventListener('click', closeDrawer);
+    drawerScrim.addEventListener('click', closeDrawer);
+    openDrawer();  // choosing the game files is always the first thing to do
+
+    // ============================================================
     //  log buffer + detached console window
     // ============================================================
     var MAX_LINES = 5000;
@@ -57,8 +84,6 @@
 
     var consoleWin = null;
     var btnConsole = document.getElementById('btnConsole');
-    var ovConsoleBtn = document.getElementById('ovConsole');
-    var ovFsBtn = document.getElementById('ovFs');
 
     var CONSOLE_HTML =
       '<!DOCTYPE html><html><head><meta charset="utf-8">' +
@@ -102,8 +127,6 @@
       var open = !!(consoleWin && !consoleWin.closed);
       btnConsole.textContent = open ? '🖥 Close console' : '🖥 Console';
       btnConsole.className = open ? 'on' : '';
-      ovConsoleBtn.textContent = open ? '🖥 Close console' : '🖥 Console';
-      ovConsoleBtn.className = open ? 'on' : '';
     }
 
     function toggleConsole() {
@@ -131,7 +154,6 @@
     }
 
     btnConsole.addEventListener('click', toggleConsole);
-    ovConsoleBtn.addEventListener('click', toggleConsole);
 
     // ============================================================
     //  fullscreen (scale visually, never resize the CSS box:
@@ -171,24 +193,21 @@
       var on = !!document.fullscreenElement;
       btnFs.textContent = on ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
       btnFs.className = on ? 'on' : '';
-      ovFsBtn.textContent = on ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
-      ovFsBtn.className = on ? 'on' : '';
       applyFullscreenScale();
     });
     window.addEventListener('resize', applyFullscreenScale);
 
     // ============================================================
-    //  display filters — WebGL post-process over the SDL canvas.
-    //  Original shaders, no third-party code: Native (no WebGL at all,
+    //  display filters: WebGL post processing over the SDL canvas.
+    //  Original shaders, no third party code: Native (no WebGL at all,
     //  zero overhead), Smooth (bilinear), Scanlines and CRT (curvature +
     //  scanlines + vignette). The choice is persisted in localStorage.
     //  #screen overlays #canvas; SDL keeps rendering into #canvas untouched.
     // ============================================================
     var screenCanvas = document.getElementById('screen');
     var btnFilter = document.getElementById('btnFilter');
-    var ovFilterBtn = document.getElementById('ovFilter');
 
-    // Pre-create the GL context for the SDL canvas with preserveDrawingBuffer
+    // Create the GL context up front for the SDL canvas with preserveDrawingBuffer
     // and hand it to the engine (Module.preinitializedWebGLContext, the
     // supported Emscripten hook). SDL's own context would clear its drawing
     // buffer after every present, so the filter's texture reads would return
@@ -293,7 +312,7 @@
 
     function sizeScreenCanvas() {
       // Output backing follows the current display scale so the filtered
-      // image stays crisp in fullscreen (the wrapper is transform-scaled).
+      // image stays crisp in fullscreen (the wrapper scales it with a transform).
       var k = 1;
       if (document.fullscreenElement) {
         k = Math.min(window.innerWidth / 640, window.innerHeight / 480);
@@ -339,7 +358,6 @@
     function updateFilterButtons() {
       var t = '🎨 Filter: ' + FILTERS[filterIndex].name;
       btnFilter.textContent = t;
-      ovFilterBtn.textContent = t;
     }
 
     function setFilter(idx) {
@@ -365,7 +383,6 @@
     }
 
     btnFilter.addEventListener('click', function () { setFilter(filterIndex + 1); });
-    ovFilterBtn.addEventListener('click', function () { setFilter(filterIndex + 1); });
     updateFilterButtons();
 
     // ============================================================
@@ -560,7 +577,7 @@
 
     // ============================================================
     //  remote mode: download everything, then start. No streaming, no
-    //  partial start — a missing .DDV would be skipped silently by the
+    //  partial start: a missing .DDV would be skipped silently by the
     //  engine and break the intended order of cutscenes/levels.
     // ============================================================
     var manifest = null;
@@ -903,7 +920,7 @@
     });
 
     // ============================================================
-    //  start — only ever called once, only with every file in place
+    //  start: only ever called once, only with every file in place
     // ============================================================
     function startGame() {
       if (started) return;
@@ -914,6 +931,7 @@
       btnClear.disabled = true;      // MEMFS is in use by the running game
       ensureGameDir();
       hideProgress();
+      closeDrawer();                  // the page steps aside for the game
       setStatus('Game running.', '');
       restoreSaves().then(function () {
         try {
@@ -950,7 +968,7 @@
     });
 
     // ============================================================
-    //  clear cache — wipes the IndexedDB download cache and the files
+    //  clear cache: wipes the IndexedDB download cache and the files
     //  already staged in MEMFS, so a fresh download becomes possible
     // ============================================================
     btnClear.addEventListener('click', function () {
@@ -977,85 +995,25 @@
     });
 
     // ============================================================
-    //  overlay menu (Esc) — pure input routing, zero engine patch:
-    //    · Esc is NEVER swallowed: the game toggles its own pause menu
-    //      (PauseMenu runs its nested loop, audio stops on SND_StopAll),
-    //      and this overlay toggles at the same time.
-    //    · While the overlay is open, every other key/mouse event aimed
-    //      outside the overlay is stopped before SDL's listeners see it.
-    //    · keyup is always forwarded: keys held before the overlay opened
-    //      must still be released in the game.
-    //  The game yields to the browser every frame (PSX_VSync -> SDL_Delay
-    //  -> emscripten_sleep), so these listeners run even inside the
-    //  pause menu's nested loop.
+    //  Esc priority: while the drawer (page chrome) is open, Esc closes
+    //  it and never reaches the game. Otherwise Esc belongs to the game
+    //  alone: it drives the game's own pause menu, untouched.
     // ============================================================
-    var overlayEl = document.getElementById('overlay');
-    var overlayOpen = false;
-
-    function openOverlay() {
-      if (overlayOpen) return;
-      overlayOpen = true;
-      overlayEl.hidden = false;
-      log('Overlay menu open (Esc also reached the game).');
-    }
-
-    function closeOverlay() {
-      if (!overlayOpen) return;
-      overlayOpen = false;
-      overlayEl.hidden = true;
-      log('Overlay menu closed.');
-    }
-
-    ovFsBtn.addEventListener('click', toggleFullscreen);
-    document.getElementById('ovClose').addEventListener('click', function () {
-      // No Esc is sent: the game's pause menu stays open behind, ready to
-      // be driven directly (arrows/Enter/Esc flow to the game again).
-      closeOverlay();
-    });
-
-    // Events aimed at the overlay's own widgets must reach them; anything
-    // else (canvas, page behind the modal) must not reach the game.
-    function overlayBlocks(ev) {
-      return overlayOpen && started && !!ev.target &&
-             !overlayEl.contains(ev.target);
-    }
-
     window.addEventListener('keydown', function (ev) {
-      if (!started) return;
-      if (ev.key === 'Escape') {
-        // Forwarded to the game unconditionally — only the overlay's own
-        // toggle ignores key auto-repeat.
-        if (!ev.repeat) {
-          if (overlayOpen) closeOverlay(); else openOverlay();
-        }
-        return;
-      }
-      if (overlayBlocks(ev)) {
+      if (ev.key === 'Escape' && drawerOpen()) {
+        if (!ev.repeat) closeDrawer();
         ev.stopImmediatePropagation();
         ev.preventDefault();
       }
     }, true);
 
-    // keypress must die too: SDL turns it into text input (save menu).
-    // Mouse/pointer/wheel events are swallowed while the overlay is open.
-    ['keypress', 'mousedown', 'mouseup', 'click', 'auxclick', 'dblclick',
-     'contextmenu', 'wheel', 'mousemove', 'pointerdown', 'pointerup',
-     'pointermove'].forEach(function (type) {
-      window.addEventListener(type, function (ev) {
-        if (overlayBlocks(ev)) {
-          ev.stopImmediatePropagation();
-          ev.preventDefault();
-        }
-      }, true);
-    });
-
     // ============================================================
-    //  canvas size guard — build 2026-12-04
+    //  canvas size guard: build 2026-12-04
     //  SDL3's Emscripten backend writes inline style width/height on the
     //  canvas ("1px" when SDL_CreateRenderer destroys/recreates the window
     //  on HiDPI). The stylesheet !important rule should win, but this guard
-    //  re-asserts 640x480 as INLINE !important — the highest possible
-    //  priority — so the canvas can never collapse to a dot, and logs every
+    //  reasserts 640x480 as INLINE !important: the highest possible
+    //  priority: so the canvas can never collapse to a dot, and logs every
     //  attempt to the console ("[canvas-guard]") for diagnosis.
     // ============================================================
     (function () {
