@@ -5,7 +5,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oddly [build31]</title>
+<!-- The module is only asked for when relive.js runs, at the end of the body:
+     ask for it here so the download starts while the page still parses.
+     crossorigin matches the mode of the fetch the engine makes. -->
+<link rel="preload" as="fetch" crossorigin href="./relive.wasm">
+<title>Oddly</title>
 <style>
   /* ============================================================
      Theme: original CSS art (no game assets): dark industrial glass
@@ -92,7 +96,7 @@
   .toolbar, .row, .drawer-tools {
     display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center;
   }
-  .toolbar button, .row button, .drawer button {
+  .toolbar button, .row button, .drawer button, .menu-fab {
     background: var(--glass); color: var(--text);
     border: 1px solid var(--stroke); border-radius: 11px;
     padding: 9px 17px; font: 600 13.5px/1 "Segoe UI", system-ui, sans-serif;
@@ -102,13 +106,13 @@
                 box-shadow .15s ease;
   }
   .toolbar button:hover:not(:disabled), .row button:hover:not(:disabled),
-  .drawer button:hover:not(:disabled) {
+  .drawer button:hover:not(:disabled), .menu-fab:hover {
     background: var(--glass-hi); transform: translateY(-1px);
     border-color: rgba(232, 163, 61, .45);
     box-shadow: 0 6px 22px rgba(232, 163, 61, .14);
   }
   .toolbar button:active:not(:disabled), .row button:active:not(:disabled),
-  .drawer button:active:not(:disabled) { transform: translateY(0); }
+  .drawer button:active:not(:disabled), .menu-fab:active { transform: translateY(0); }
   .toolbar button:disabled, .row button:disabled, .drawer button:disabled {
     opacity: .45; cursor: default; transform: none; box-shadow: none;
   }
@@ -361,6 +365,8 @@
       <div class="krow"><span class="key">0</span><span class="act">Chant</span></div>
       <div class="krow"><span class="key">1</span><span class="key">…</span><span class="key">8</span><span class="act">Gamespeak</span></div>
       <div class="krow"><span class="key wide">Esc</span><span class="act">Pause menu</span></div>
+      <div class="krow"><span class="key wide">F5</span><span class="act">Quicksave (memory only)</span></div>
+      <div class="krow"><span class="key wide">F6</span><span class="act">Quickload (memory only)</span></div>
       <div class="kspeak">
         <span><b>1</b> Hello</span>
         <span><b>2</b> Follow me</span>
@@ -390,12 +396,11 @@
     </div>
 
     <p class="hint">
-      No game files are provided by this site. Use your own copy of the original
-      PC release: <code>.LVL</code>/<code>.DDV</code> files, or a CD
-      <code>.ISO</code> image. If this server hosts them you can download them
-      from it (cached locally, nothing is uploaded to a third party), otherwise
-      select them from your disk. Everything is loaded into memory in your
-      browser.
+      Oddly ships no game files. Play your own copy of Abe's Oddysee: its
+      <code>.LVL</code>/<code>.DDV</code> files in a folder, or the original CD
+      <code>.ISO</code> image. If this server hosts them, download them from it
+      once (cached locally, nothing is uploaded anywhere), otherwise pick them
+      from your disk. Everything runs in memory in your browser.
     </p>
 
     <div class="row">
