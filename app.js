@@ -63,7 +63,7 @@
       var pct = total > 0 ? (done / total * 100) : 0;
       progressFill.style.width = pct.toFixed(1) + '%';
       progressText.textContent =
-        (text ? text + ' — ' : '') +
+        (text ? text + ': ' : '') +
         (done / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(1) + ' MB (' + pct.toFixed(0) + '%)';
     }
     function hideProgress() { progressWrap.style.display = 'none'; }
@@ -117,7 +117,7 @@
 
     var CONSOLE_HTML =
       '<!DOCTYPE html><html><head><meta charset="utf-8">' +
-      '<title>R.E.L.I.V.E. — console</title><style>' +
+      '<title>R.E.L.I.V.E.: console</title><style>' +
       'html,body{margin:0;background:#0c0c10;color:#9a9ab0;}' +
       'body{font:12px/1.45 Consolas,Monaco,monospace;padding:8px;}' +
       '#out div{white-space:pre-wrap;word-break:break-word;}' +
@@ -170,7 +170,7 @@
       var w = window.open('', 'relive-console',
                           'width=820,height=560,menubar=no,toolbar=no,location=no,status=no');
       if (!w) {
-        setStatus('Popup blocked by the browser — see the devtools console (F12).', 'err');
+        setStatus('Popup blocked by the browser. See the devtools console (F12).', 'err');
         updateConsoleBtn();
         return;
       }
@@ -315,7 +315,14 @@
         log('filter link error: ' + gl.getProgramInfoLog(p));
         return null;
       }
-      return p;
+      // A linked program never moves its uniforms again: the three
+      // locations are looked up once here instead of on every frame.
+      return {
+        handle: p,
+        aPos: gl.getAttribLocation(p, 'aPos'),
+        uTex: gl.getUniformLocation(p, 'uTex'),
+        uRows: gl.getUniformLocation(p, 'uRows')
+      };
     }
 
     function initGL() {
@@ -323,7 +330,7 @@
       try {
         gl = screenCanvas.getContext('webgl', { antialias: false, depth: false, alpha: false });
       } catch (e) {}
-      if (!gl) { log('WebGL unavailable — display filters disabled'); return false; }
+      if (!gl) { log('WebGL unavailable: display filters disabled'); return false; }
       glQuad = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, glQuad);
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -359,29 +366,38 @@
     function drawFilterFrame() {
       var f = FILTERS[filterIndex].id;
       if (f === 'native' || !glReady) return;
-      var prog = glPrograms[f];
-      if (!prog) return;
+      var entry = glPrograms[f];
+      if (!entry) return;
       sizeScreenCanvas();
       gl.viewport(0, 0, screenCanvas.width, screenCanvas.height);
-      gl.useProgram(prog);
+      gl.useProgram(entry.handle);
       gl.bindBuffer(gl.ARRAY_BUFFER, glQuad);
-      var loc = gl.getAttribLocation(prog, 'aPos');
-      gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      gl.enableVertexAttribArray(entry.aPos);
+      gl.vertexAttribPointer(entry.aPos, 2, gl.FLOAT, false, 0, 0);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, glTex);
-      // read the current SDL canvas as a texture, every frame
+      // read the current SDL canvas as a texture, every drawn frame
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
-      gl.uniform1i(gl.getUniformLocation(prog, 'uTex'), 0);
-      var rowsLoc = gl.getUniformLocation(prog, 'uRows');
-      if (rowsLoc) gl.uniform1f(rowsLoc, canvas.height);
+      gl.uniform1i(entry.uTex, 0);
+      if (entry.uRows) gl.uniform1f(entry.uRows, canvas.height);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
     var filterLoopActive = false;
+    // Nothing tells this loop when the engine has presented a frame, so the
+    // redraw is capped instead: the raw loop would push the picture to the
+    // GPU at the refresh rate of the screen, twice as often as a 144 Hz
+    // monitor needs and many times over when the game holds a still frame.
+    // Every push uploads the whole 640x480 canvas again.
+    var FILTER_FRAME_MS = 13.8;
+    var lastFilterFrame = 0;
     function filterLoop() {
       if (!filterLoopActive) return;
-      drawFilterFrame();
+      var now = performance.now();
+      if (now - lastFilterFrame >= FILTER_FRAME_MS) {
+        lastFilterFrame = now;
+        drawFilterFrame();
+      }
       requestAnimationFrame(filterLoop);
     }
 
@@ -401,7 +417,7 @@
         if (!initGL()) {
           filterIndex = 0;
           updateFilterButtons();
-          setStatus('WebGL is not available — display filters disabled.', 'err');
+          setStatus('WebGL is not available: display filters disabled.', 'err');
           return;
         }
         screenCanvas.hidden = false;
@@ -413,7 +429,10 @@
     }
 
     btnFilter.addEventListener('click', function () { setFilter(filterIndex + 1); });
-    updateFilterButtons();
+    // The choice lives in localStorage: apply it on the way in. Without this
+    // the button announces a filter that is not running, and the first click
+    // steps past it to the next one instead of turning it on.
+    setFilter(filterIndex);
 
     // ============================================================
     //  game bootstrap
@@ -425,7 +444,7 @@
       printErr: function (t) { log(t); },
       onAbort: function (what) { setStatus('ABORT: ' + what, 'err'); log('ABORT: ' + what); },
       onRuntimeInitialized: function () {
-        setStatus('Runtime ready — choose a source of game files.', '');
+        setStatus('Runtime ready. Choose a source of game files.', '');
         updateFetchBtn();
       }
     };
@@ -563,12 +582,32 @@
         }
         var reader = resp.body.getReader();
         var chunks = [], got = 0;
+        // When the server announces a size, one buffer of exactly that size
+        // and every chunk lands straight in it: the data is read once instead
+        // of being copied again at the end. The announced size can be wrong,
+        // so the moment a chunk would not fit, what is already in the buffer
+        // goes back to the list and the rest is collected the slow way.
+        var whole = len > 0 ? new Uint8Array(len) : null;
         return (function pump() {
           return reader.read().then(function (r) {
             if (r.done) {
+              if (whole) {
+                if (got === whole.byteLength) return whole;
+                return whole.slice(0, got);   // announced size was wrong
+              }
               var out = new Uint8Array(got), off = 0;
               chunks.forEach(function (c) { out.set(c, off); off += c.length; });
               return out;
+            }
+            if (whole) {
+              if (got + r.value.length <= whole.byteLength) {
+                whole.set(r.value, got);
+                got += r.value.length;
+                onBytes(r.value.length, len);
+                return pump();
+              }
+              chunks.push(whole.subarray(0, got));
+              whole = null;
             }
             chunks.push(r.value);
             got += r.value.length;
@@ -655,7 +694,7 @@
           btnPlay.hidden = false;
           btnPlay.disabled = false;
           btnClear.disabled = false;
-          setStatus('Local cached files detected — press Play.', '');
+          setStatus('Local cached files detected. Press Play.', '');
         } else if (c.have > 0) {
           btnFetch.disabled = false;
           btnFetch.textContent = '⬇ Download game files from server (' +
@@ -663,7 +702,7 @@
           btnPick.disabled = false;
           btnPlay.hidden = true;
           btnClear.disabled = false;
-          setStatus('Partial local cache (' + c.have + '/' + c.total + ') — resume the download.', 'busy');
+          setStatus('Partial local cache (' + c.have + '/' + c.total + '). Resume the download.', 'busy');
         } else {
           btnFetch.disabled = false;
           btnFetch.textContent = '⬇ Download game files from server (' + fmtMiB(manifest.totalSize) + ')';
@@ -783,8 +822,15 @@
       var base = manifest ? manifest.base : CFG.base;
       return fetchWithProgress(base + f.url, function () { /* global bar only */ })
         .then(function (bytes) {
-          // cache for next time; failure here is not fatal
-          return idbPut({ name: f.name, size: f.size, data: bytes.buffer.slice(0) })
+          // cache for next time; failure here is not fatal. The view covers
+          // its whole buffer, so the buffer is stored as it is: a slice here
+          // would copy every downloaded byte a second time for nothing.
+          var buffer = (bytes.byteOffset === 0 &&
+                        bytes.byteLength === bytes.buffer.byteLength)
+            ? bytes.buffer
+            : bytes.buffer.slice(bytes.byteOffset,
+                                 bytes.byteOffset + bytes.byteLength);
+          return idbPut({ name: f.name, size: f.size, data: buffer })
             .catch(function (e) { log('Local cache write failed: ' + e); })
             .then(function () { return bytes; });
         });
@@ -1042,6 +1088,14 @@
         ev.stopImmediatePropagation();
         ev.preventDefault();
       }
+      // F5 is the quicksave key in game and the reload key in the
+      // browser, F6 is the quickload key and a focus stealer. While the
+      // game runs they belong to the game alone: reloading the page
+      // would throw away the quicksave slot, which lives in memory like
+      // on PC. Ctrl+R and the reload button still reload on purpose.
+      if (started && (ev.key === 'F5' || ev.key === 'F6')) {
+        ev.preventDefault();
+      }
     }, true);
 
     // ============================================================
@@ -1057,13 +1111,18 @@
       var guardLog = [];
       window.__canvasGuardLog = guardLog;
       function enforce(reason) {
-        if (canvas.style.width !== '640px' || canvas.style.height !== '480px') {
-          var msg = reason + ': size was "' + canvas.style.width + ' x ' +
-                    canvas.style.height + '" -> reasserted 640x480';
-          guardLog.push(msg);
-          console.warn('[canvas-guard] ' + msg);
-          log('[canvas-guard] ' + msg);
+        // Only write when something actually moved the box: the check above
+        // was a log guard, and an unconditional set on every tick and every
+        // mutation is work the page does not need, plus a setter that fires
+        // the observer that calls it again.
+        if (canvas.style.width === '640px' && canvas.style.height === '480px') {
+          return;
         }
+        var msg = reason + ': size was "' + canvas.style.width + ' x ' +
+                  canvas.style.height + '" -> reasserted 640x480';
+        guardLog.push(msg);
+        console.warn('[canvas-guard] ' + msg);
+        log('[canvas-guard] ' + msg);
         canvas.style.setProperty('width', '640px', 'important');
         canvas.style.setProperty('height', '480px', 'important');
       }
